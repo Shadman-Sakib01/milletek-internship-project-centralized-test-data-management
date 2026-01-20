@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Data Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Centralized Test Data Management</h1>
+    </header>
+    
+    <main>
+        <section id="device-management">
+            <h2>Device Management</h2>
+            <div class="filters">
+                <input type="text" id="filter-device-status" placeholder="Filter by Status">
+                <input type="text" id="filter-device-type" placeholder="Filter by Type">
+                <input type="text" id="filter-device-group" placeholder="Filter by Group">
+                <button id="apply-device-filters">Apply Filters</button>
+            </div>
+            <form id="device-form">
+                <input type="text" id="device-name" placeholder="Device Name" required>
+                <input type="text" id="device-type" placeholder="Device Type" required>
+                <input type="text" id="device-status" placeholder="Status" required>
+                <input type="text" id="device-groups" placeholder="Groups (comma-separated)">
+                <button type="submit">Add Device</button>
+            </form>
+            <ul id="device-list"></ul>
+        </section>
+
+        <section id="test-data-upload">
+            <h2>Upload Test Result</h2>
+            <form id="test-form">
+                <select id="test-device-id" required>
+                    <option value="">Select Device</option>
+                </select>
+                <input type="text" id="test-name" placeholder="Test Name" required>
+                <input type="datetime-local" id="test-date" required>
+                <select id="test-status" required>
+                    <option value="pass">PASS</option>
+                    <option value="fail">FAIL</option>
+                </select>
+                <input type="text" id="test-reason" placeholder="Reason (if failed)">
+                <input type="text" id="test-fix-suggestions" placeholder="Fix Suggestions (if failed)">
+                <textarea id="test-log-data" placeholder="Log Data (JSON format)"></textarea>
+                <button type="submit">Submit Test</button>
+            </form>
+        </section>
+
+        <section id="test-history">
+            <h2>Test History</h2>
+            <div class="filters">
+                <input type="datetime-local" id="filter-test-start-date">
+                <input type="datetime-local" id="filter-test-end-date">
+                <input type="text" id="filter-test-search" placeholder="Search keyword">
+                <button id="apply-test-filters">Apply Filters</button>
+                <button id="refresh-tests">Refresh</button>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Device Name</th>
+                        <th>Test Name</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Reason</th>
+                        <th>Fix Suggestions</th>
+                        <th>Log Data</th>
+                    </tr>
+                </thead>
+                <tbody id="test-table-body"></tbody>
+            </table>
+        </section>
+
+        <section id="device-details-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-button">&times;</span>
+                <h3 id="modal-device-name"></h3>
+                <p><strong>Type:</strong> <span id="modal-device-type"></span></p>
+                <p><strong>Status:</strong> <span id="modal-device-status"></span></p>
+                <p><strong>Groups:</strong> <span id="modal-device-groups"></span></p>
+
+                <h4>Device Test Summary</h4>
+                <ul id="modal-device-summary"></ul>
+
+                <h4>Recent Test Results (<span id="recent-test-count">5</span>)</h4>
+                <ul id="modal-recent-tests"></ul>
+            </div>
+        </section>
+
+        <section id="global-stats">
+            <h2>Global Test Statistics</h2>
+            <div id="top-failure-reasons">
+                <h3>Top 5 Failure Reasons</h3>
+                <ul id="failure-reasons-list"></ul>
+            </div>
+            <div id="test-aggregation-by-name">
+                <h3>Test Aggregation by Name</h3>
+                <ul id="test-aggregation-list"></ul>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
